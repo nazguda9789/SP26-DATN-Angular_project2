@@ -1,0 +1,25 @@
+import { Component, signal } from '@angular/core';
+import { RouterOutlet, RouterLink } from '@angular/router';
+import { Login } from './login/login';
+import { ReactiveFormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [Login, RouterOutlet, RouterLink,ReactiveFormsModule],
+  template: `
+    <main>
+      <header class="brand-name">
+        <a [routerLink]="['/']">
+        </a>
+      </header>
+      <section class="content">
+        <app-login />
+      </section>
+    </main>
+  `,
+  styleUrl: './app.css'
+})
+export class App {
+  title = 'Login';
+}
