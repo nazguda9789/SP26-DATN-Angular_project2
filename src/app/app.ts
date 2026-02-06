@@ -14,7 +14,7 @@ import { ReactiveFormsModule } from '@angular/forms';
         </a>
       </header>
       <section class="content">
-        <app-login />
+        <router-outlet></router-outlet>
       </section>
     </main>
   `,

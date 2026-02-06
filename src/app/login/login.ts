@@ -3,7 +3,8 @@ import {ActivatedRoute} from '@angular/router';
 import { FormControl, FormGroup, ReactiveFormsModule, TouchedChangeEvent, Validators } from '@angular/forms';
 import { CommonModule, NgIf } from '@angular/common';
 import { User, users } from '../users-interface';
-import { email } from '@angular/forms/signals';
+import { RouterModule, Routes , Router} from '@angular/router';
+
 @Component({
   selector: 'app-login',
   imports: [ReactiveFormsModule, NgIf ],
@@ -12,6 +13,8 @@ import { email } from '@angular/forms/signals';
 })
 export class Login {
   users = users;
+
+  private router = inject(Router);
 
 
   loginForm = new FormGroup({
@@ -37,11 +40,10 @@ export class Login {
 
     if(userFound){
       alert('Login successfully!');
+      this.router.navigate(['/home'])
     } else {
       alert('Email hoặc password không đúng');
     }
-    console.log('Login success!', this.loginForm.value);
-
   }
 
   ngOnInit() {
@@ -50,3 +52,4 @@ export class Login {
     });
   }
 }
+
