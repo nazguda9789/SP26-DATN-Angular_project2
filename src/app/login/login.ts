@@ -16,10 +16,10 @@ export class Login {
 
   private router = inject(Router);
 
-
   loginForm = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email]),
     password: new FormControl('',[Validators.required, Validators.minLength(6)]),
+    remember: new FormControl(false),
   });
 
   constructor(){
@@ -39,6 +39,13 @@ export class Login {
     );
 
     if(userFound){
+      if(loginData.remember){
+        localStorage.setItem('email', String(loginData.email));
+        localStorage.setItem('password', String(loginData.password));
+      } else {
+        localStorage.removeItem('email');
+        localStorage.removeItem('password');
+      }
       alert('Login successfully!');
       this.router.navigate(['/home'])
     } else {
@@ -46,10 +53,12 @@ export class Login {
     }
   }
 
+
   ngOnInit() {
-    this.loginForm.valueChanges.subscribe((value) => {
-    console.log(value);
-    });
+    let getEmailSaved = localStorage.getItem('email');
+    let getPasswordSaved = localStorage.getItem('password');
+    console.log('Saved email: ', getEmailSaved);
+    console.log('Saved password', getPasswordSaved);
   }
 }
 
