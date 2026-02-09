@@ -27,6 +27,7 @@ export class Navbar {
     localStorage.removeItem('email');
     localStorage.removeItem('password');
     localStorage.removeItem('loginState');
+    localStorage.removeItem('currentEmail')
 
     this.router.navigate(['/home']);
 
