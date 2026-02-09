@@ -7,7 +7,7 @@ import { User } from './users-interface';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [Login, RouterOutlet, RouterLink,ReactiveFormsModule],
+  imports: [RouterOutlet, RouterLink,ReactiveFormsModule],
   template: `
     <main>
       <header class="brand-name">
