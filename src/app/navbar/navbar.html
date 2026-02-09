@@ -1,0 +1,23 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-home" routerLink="/home">Home</a>
+    <a class="navbar-deals" routerLink="/deals">Deals</a>
+    <a class="navbar-trending" routerLink="/trending">Trending</a>
+    <a class="navbar-sneakers" routerLink="/sneakers">Sneakers</a>
+    <a class="navbar-shoes" routerLink="/shoes">Shoes</a>
+    <a class="navbar-accessories" routerLink="/accessories">Accessories</a>
+    <a class="navbar-contact" routerLink="/contact">Contact us!</a>
+
+    <div class="ms-auto">
+      <div class="loggedInEmail" *ngIf="LoggedInUser; else loginBtn">
+        <span>Chào, {{ LoggedInUser.email }}</span>
+
+        <button class="btn-logout" (click)="logoutUser()">Log out</button>
+      </div>
+
+      <ng-template #loginBtn>
+        <a class="navbar-login" routerLink="/login">Login</a>
+      </ng-template>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,52 @@
+.container-fluid {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Tạo khoảng cách đều giữa các link */
+  padding: 10px 20px;
+}
+
+/* Style chung cho các link điều hướng */
+.container-fluid a:not(.navbar-login) {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.container-fluid a:not(.navbar-login):hover {
+  color: #000;
+}
+
+/* Style riêng cho nút Login */
+.navbar-login {
+  text-decoration: none;
+  background-color: #000; /* Màu nền đen sang trọng */
+  color: #fff !important; /* Chữ trắng */
+  padding: 8px 20px;
+  border-radius: 50px; /* Bo tròn hoàn toàn */
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 2px solid #000;
+}
+
+.navbar-login:hover {
+  background-color: transparent;
+  color: #000 !important;
+  transform: translateY(-2px); /* Hiệu ứng bay lên nhẹ */
+}
+
+.btn-logout {
+  background: none;
+  border: 1px solid #ff4757;
+  color: #ff4757;
+  padding: 4px 12px;
+  border-radius: 4px;
+  margin-left: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-logout:hover {
+  background-color: #ff4757;
+  color: white;
+}
