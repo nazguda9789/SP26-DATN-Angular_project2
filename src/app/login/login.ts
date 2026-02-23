@@ -46,15 +46,15 @@ export class Login {
 
     if (userFound) {
       userFound.loggedIn = true;
+      localStorage.setItem('loginState', String(userFound.loggedIn));
+
 
       if (loginData.remember) {
         localStorage.setItem('email', String(loginData.email));
         localStorage.setItem('password', String(loginData.password));
-        localStorage.setItem('loginState', String(userFound.loggedIn));
       } else {
         localStorage.removeItem('email');
         localStorage.removeItem('password');
-        localStorage.removeItem('loginState');
       }
 
       // Luôn luôn lưu trạng thái đăng nhập để khi F5 không bị mất
@@ -78,6 +78,6 @@ export class Login {
   }
 
   ngOnInit() {
-    
+
   }
 }

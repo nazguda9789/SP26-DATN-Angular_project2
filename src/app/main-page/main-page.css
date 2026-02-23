@@ -1,0 +1,13 @@
+.product-grid {
+  display: flex;            /* Kích hoạt Flexbox */
+  flex-wrap: wrap;          /* Cho phép rớt dòng nếu màn hình hẹp */
+  justify-content: space-between; /* Đẩy các sản phẩm ra xa nhau nhất có thể */
+  gap: 20px;               /* Khoảng cách tối thiểu giữa các card */
+  padding: 20px;
+}
+
+/* Đảm bảo mỗi card có một độ rộng cố định hoặc linh hoạt */
+app-product-card {
+  flex: 0 1 calc(25% - 20px); /* Hiển thị 4 sản phẩm trên 1 hàng */
+  min-width: 200px;           /* Không cho phép card nhỏ hơn 200px */
+}

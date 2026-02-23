@@ -5,5 +5,5 @@ import { MainPage } from './main-page/main-page';
 export const routes: Routes = [
   { path: 'login', component: Login},
   { path: 'home', component: MainPage},
-  { path: '', redirectTo: '/login', pathMatch: 'full' }
+  { path: '', redirectTo: '/home', pathMatch: 'full' }
 ];

@@ -29,7 +29,7 @@ export class Navbar {
     localStorage.removeItem('loginState');
     localStorage.removeItem('currentEmail')
 
-    this.router.navigate(['/home']);
+    this.router.navigate(['/login']);
 
     alert('Đã đăng xuất thành công!');
   }

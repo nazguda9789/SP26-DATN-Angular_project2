@@ -1,1 +1,11 @@
-<p>product works!</p>
+<div class="card-container">
+  <div class="image-wrapper">
+    <ng-content select="[productImage]"></ng-content>
+  </div>
+
+  <div class="card-info">
+    <ng-content select="[productTitle]"></ng-content>
+    <ng-content select="[productPriceLabel]"></ng-content>
+    <ng-content select="[productPriceValue]"></ng-content>
+  </div>
+</div>
