@@ -1,0 +1,54 @@
+/* Bao quanh toàn bộ nội dung để dễ quản lý */
+.content-wrapper {
+  background-color: #000;
+  padding: 20px 0;
+  min-height: 80vh;
+}
+
+/* Phần chứa tiêu đề */
+.header-title {
+  padding: 0 40px;
+  margin-bottom: 20px;
+}
+
+.header-name {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Lưới sản phẩm */
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start; /* Giữ sản phẩm sát bên trái */
+  gap: 30px;
+  padding: 0 40px;
+}
+
+/* Định dạng thẻ sản phẩm */
+app-product {
+  flex: 0 1 calc(20% - 30px); /* 5 sản phẩm mỗi hàng */
+  min-width: 220px;
+  color: #fff;
+}
+
+/* Đảm bảo ảnh chiếm hết chiều rộng card */
+app-product img {
+  border-radius: 15px;
+  background-color: #fff; /* Nền trắng cho ảnh sản phẩm giống hình mẫu */
+  padding: 15px;
+  width: 100%;
+}
+
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start; /* Giữ sản phẩm sát bên trái */
+  gap: 30px;
+  padding: 0 40px;
+}

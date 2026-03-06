@@ -2,7 +2,7 @@ import { Component, inject, Input } from '@angular/core';
 import { RouterLink } from "@angular/router";
 import { CommonModule } from '@angular/common';
 import { Login } from '../login/login';
-import { User, users } from '../users-interface';
+import { User, users } from '../../users-interface';
 import { RouterModule, Routes, Router } from '@angular/router';
 @Component({
   selector: 'app-navbar',

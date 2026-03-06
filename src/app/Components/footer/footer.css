@@ -1,0 +1,51 @@
+/* Container bao quanh phần liên hệ */
+.Details {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 15px;
+  background-color: #1a1a1a; /* Màu nền tối */
+  border-bottom: 1px solid #333;
+  color: #888;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 0.9rem;
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  color: white;
+  text-align: center;
+}
+
+.Details span {
+  font-weight: 500;
+}
+
+/* Style cho các đường link liên hệ */
+.Details a {
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.Details a:hover {
+  color: #00d1b2; /* Màu xanh neon làm điểm nhấn */
+}
+
+/* Tạo hiệu ứng gạch chân khi hover */
+.Details a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #00d1b2;
+  transition: width 0.3s ease;
+}
+
+.Details a:hover::after {
+  width: 100%;
+}

@@ -8,7 +8,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { CommonModule, NgIf } from '@angular/common';
-import { User, users } from '../users-interface';
+import { User, users } from '../../users-interface';
 import { RouterModule, Routes, Router } from '@angular/router';
 import { Navbar } from '../navbar/navbar';
 import { EventEmitter } from 'stream';

@@ -48,3 +48,19 @@
   margin-top: 5px;
   display: block;
 }
+
+
+/* Trong product.component.css hoặc styles.css */
+app-product span[ngProjectAs="[productTitle]"] {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+app-product span[ngProjectAs="[productPriceLabel]"] {
+  color: #aaaaaa; /* Màu xám cho nhãn phụ */
+}
+
+app-product span[ngProjectAs="[productPriceValue]"] {
+  color: #ffffff;
+  font-size: 1.2rem;
+}

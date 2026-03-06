@@ -1,0 +1,128 @@
+body {
+  background-color: #282828;
+  color: #ffffff;
+}
+
+.container-fluid {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 20px;
+  background-color: #000; /* Đảm bảo navbar cũng đen */
+}
+
+/* Style cho các link điều hướng - Đổi từ #555 sang màu sáng hơn */
+.container-fluid a:not(.navbar-login) {
+  text-decoration: none;
+  color: #aaaaaa; /* Màu xám nhạt để không quá chói */
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.container-fluid a:not(.navbar-login):hover {
+  color: #ffffff; /* Khi di chuột vào thì sáng trắng hẳn lên */
+}
+
+/* Style riêng cho nút Login - Chỉnh lại border để nổi bật trên nền đen */
+.navbar-login {
+  text-decoration: none;
+  background-color: #ffffff; /* Nền trắng để nổi bật trên nền đen tổng thể */
+  color: #000000 !important; /* Chữ đen */
+  padding: 8px 25px;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 2px solid #ffffff;
+}
+
+.navbar-login:hover {
+  background-color: transparent;
+  color: #ffffff !important; /* Đổi thành chữ trắng khi hover (Ghost button) */
+  transform: translateY(-2px);
+}
+
+.btn-logout {
+  background: none;
+  border: 1px solid #ff4757;
+  color: #ff4757;
+  padding: 4px 12px;
+  border-radius: 4px;
+  margin-left: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-logout:hover {
+  background-color: #ff4757;
+  color: white;
+}
+
+/* Container Search */
+.form-inline {
+  display: flex;
+  justify-content: center;
+  margin: 30px auto;
+  width: 100%;
+  gap: 12px;
+}
+
+.form-control {
+  width: 400px;
+  background-color: #111; /* Đen nhẹ hơn nền body một chút để tạo chiều sâu */
+  border: 1px solid #333; /* Viền tối */
+  color: white;
+  padding: 12px 20px;
+  border-radius: 30px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.form-control:focus {
+  border-color: #00d1b2;
+  box-shadow: 0 0 15px rgba(0, 209, 178, 0.2); /* Đổ bóng nhẹ màu xanh neon */
+  width: 480px; /* Hiệu ứng giãn ra khi click vào */
+  background-color: #1a1a1a;
+}
+
+/* Tùy chỉnh nút Search */
+.btn-outline-success {
+  border-radius: 25px;
+  padding: 10px 25px;
+  border: 1px solid #00d1b2;
+  color: #00d1b2;
+  background: transparent;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-outline-success:hover {
+  background-color: #00d1b2;
+  color: #000;
+}
+
+
+/* Thêm vào file CSS của bạn */
+.loggedInEmail {
+  display: flex;         /* Xếp các phần tử con thành hàng ngang */
+  align-items: center;    /* Căn giữa theo chiều dọc */
+  gap: 15px;             /* Khoảng cách giữa Email và nút Logout */
+}
+
+.loggedInEmail span {
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;   /* Ngăn chữ bị rớt dòng nếu email quá dài */
+}
+
+/* Tinh chỉnh lại nút Logout để trông gọn gàng hơn trên cùng một hàng */
+.btn-logout {
+  background: transparent;
+  border: 1px solid #ff4757;
+  color: #ff4757;
+  padding: 6px 15px;
+  border-radius: 20px;   /* Bo tròn cho đồng bộ với nút Search/Login */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.8rem;
+  margin-left: 0;
+}

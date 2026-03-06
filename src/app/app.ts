@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet, RouterLink } from '@angular/router';
-import { Login } from './login/login';
+import { Login } from './Components/login/login';
 import { ReactiveFormsModule } from '@angular/forms';
 import { User } from './users-interface';
 
