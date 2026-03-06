@@ -16,6 +16,7 @@
       <div class="loggedInEmail" *ngIf="LoggedInUser; else loginBtn">
         <span style="color: #aaaaaa;">Chào, <b>{{ LoggedInUser.email }}</b></span>
         <button class="btn-logout" (click)="logoutUser()">Log out</button>
+        <div class = "shoppingCart"></div>
       </div>
 
       <ng-template #loginBtn>

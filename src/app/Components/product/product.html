@@ -1,11 +1,33 @@
-<div class="card-container">
+<div class="card-container" (click)="toggleDetails()">
   <div class="image-wrapper">
-    <ng-content select="[productImage]"></ng-content>
+    <img *ngIf="productImage" [src]="productImage" alt="Product" style="width: 100%;">
   </div>
 
   <div class="card-info">
-    <ng-content select="[productTitle]"></ng-content>
-    <ng-content select="[productPriceLabel]"></ng-content>
-    <ng-content select="[productPriceValue]"></ng-content>
+    <div class="product-title">{{ productTitle }}</div>
+    <div class="product-price-label">{{ productPriceLabel }}</div>
+    <div class="product-price-value">{{ productPrice }}</div>
+  </div>
+</div>
+
+<!-- Details Modal -->
+<div class="details-modal" *ngIf="isDetailsOpen" (click)="closeDetails()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeDetails()">✕</button>
+
+    <div class="modal-image">
+      <img *ngIf="productImage" [src]="productImage" alt="Product">
+    </div>
+
+    <div class="modal-info">
+      <div class="modal-title">{{ productTitle }}</div>
+
+      <div class="modal-price">
+        <div class="price-label">{{ productPriceLabel }}</div>
+        <div class="price-value">{{ productPrice }}</div>
+      </div>
+
+      <button class="buy-btn">Add to Cart</button>
+    </div>
   </div>
 </div>

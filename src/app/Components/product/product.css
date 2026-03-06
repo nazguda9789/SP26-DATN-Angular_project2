@@ -28,25 +28,173 @@
   margin-top: 15px;
 }
 
-/* Định dạng các phần tử được project vào */
-::ng-deep [productTitle] {
+/* Product Title and Price Styles */
+.product-title {
   font-size: 1.1rem;
   font-weight: bold;
   margin: 5px 0;
   display: block;
 }
 
-::ng-deep [productPriceLabel] {
+.product-price-label {
   color: #888;
   font-size: 0.9rem;
   display: block;
 }
 
-::ng-deep [productPriceValue] {
+.product-price-value {
   font-size: 1.5rem;
   font-weight: 800;
   margin-top: 5px;
   display: block;
+}
+
+/* Make card clickable */
+.card-container {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(255, 255, 255, 0.2);
+}
+
+/* Details Modal Styles */
+.details-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 30px;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.modal-image {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+}
+
+.modal-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.modal-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.modal-title {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.modal-price {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.price-label {
+  color: #888;
+  font-size: 0.95rem;
+}
+
+.price-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #00d4ff;
+}
+
+.buy-btn {
+  background: #00d4ff;
+  color: black;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  margin-top: 10px;
+}
+
+.buy-btn:hover {
+  background: #00b8d4;
+  transform: scale(1.02);
+}
+
+.buy-btn:active {
+  transform: scale(0.98);
 }
 
 
