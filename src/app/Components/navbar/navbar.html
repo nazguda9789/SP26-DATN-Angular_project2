@@ -7,10 +7,49 @@
     <a class="navbar-shoes" routerLink="/shoes">Shoes</a>
     <a class="navbar-accessories" routerLink="/accessories">Accessories</a>
 
-    <form class="form-inline my-2 my-lg-0">
-      <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search">
-      <button class="btn btn-outline-success my-2 my-sm-0" type="">Search</button>
+    <form class="form-inline my-2 my-lg-0" (ngSubmit)="onSearch()">
+      <input
+        class="form-control mr-sm-2"
+        type="search"
+        placeholder="Search"
+        aria-label="Search"
+        [(ngModel)]="searchQuery"
+        name="searchQuery"
+        (keypress)="onSearchKeyPress($event)">
+      <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
     </form>
+
+    <div class="cart" (click)="toggleCartDropdown()">
+      <span class="cart-label">🛒 Cart</span>
+      <span class="cart-count" *ngIf="cartCount > 0">{{ cartCount }}</span>
+
+      <!-- Cart Dropdown -->
+      <div class="cart-dropdown" *ngIf="showCartDropdown">
+        <div class="cart-dropdown-header">
+          <h4>Shopping Cart</h4>
+          <span class="close-icon" (click)="closeCartDropdown(); $event.stopPropagation()">✕</span>
+        </div>
+
+        <div class="cart-dropdown-items">
+          <div *ngIf="cartItems.length === 0" class="empty-cart">
+            <p>Your cart is empty</p>
+          </div>
+
+          <div *ngFor="let item of cartItems" class="cart-item">
+            <div class="cart-item-info">
+              <div class="cart-item-title">{{ item.title }}</div>
+              <div class="cart-item-price">{{ item.price }}</div>
+              <div class="cart-item-quantity">Qty: {{ item.quantity }}</div>
+            </div>
+            <button class="cart-item-remove" (click)="removeFromCart(item.title); $event.stopPropagation()">Remove</button>
+          </div>
+        </div>
+
+        <div class="cart-dropdown-footer" *ngIf="cartItems.length > 0">
+          <button class="btn-checkout">Checkout</button>
+        </div>
+      </div>
+    </div>
 
     <div class="ms-auto">
       <div class="loggedInEmail" *ngIf="LoggedInUser; else loginBtn">

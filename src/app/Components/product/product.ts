@@ -1,5 +1,6 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-product',
@@ -14,6 +15,8 @@ export class Product {
   @Input() productImage: string = '';
 
   isDetailsOpen = false;
+  showConfirmation = false;
+  private cartService = inject(CartService);
 
   toggleDetails() {
     this.isDetailsOpen = !this.isDetailsOpen;
@@ -21,5 +24,21 @@ export class Product {
 
   closeDetails() {
     this.isDetailsOpen = false;
+  }
+
+  addToCart(event?: Event) {
+    if (event) {
+      event.stopPropagation();
+    }
+    this.showConfirmation = true;
+  }
+
+  confirmAddToCart() {
+    this.cartService.addToCart(this.productTitle, this.productPrice);
+    this.showConfirmation = false;
+  }
+
+  cancelAddToCart() {
+    this.showConfirmation = false;
   }
 }

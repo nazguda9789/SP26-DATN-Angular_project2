@@ -1,4 +1,4 @@
-<div class="card-container" (click)="toggleDetails()">
+<div class="card-container">
   <div class="image-wrapper">
     <img *ngIf="productImage" [src]="productImage" alt="Product" style="width: 100%;">
   </div>
@@ -7,6 +7,32 @@
     <div class="product-title">{{ productTitle }}</div>
     <div class="product-price-label">{{ productPriceLabel }}</div>
     <div class="product-price-value">{{ productPrice }}</div>
+  </div>
+
+  <button class="plus-btn" (click)="addToCart($event)">+</button>
+
+  <div class="card-overlay" (click)="toggleDetails()"></div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="confirmation-modal" *ngIf="showConfirmation" (click)="cancelAddToCart()">
+  <div class="confirmation-content" (click)="$event.stopPropagation()">
+    <div class="confirmation-body">
+      <div class="confirmation-image">
+        <img *ngIf="productImage" [src]="productImage" alt="Product">
+      </div>
+
+      <div class="confirmation-info">
+        <h3 class="confirmation-title">{{ productTitle }}</h3>
+        <p class="confirmation-price">{{ productPrice }}</p>
+        <p class="confirmation-message">Add this product to your cart?</p>
+      </div>
+    </div>
+
+    <div class="confirmation-buttons">
+      <button class="btn-cancel" (click)="cancelAddToCart()">Cancel</button>
+      <button class="btn-confirm" (click)="confirmAddToCart()">Confirm</button>
+    </div>
   </div>
 </div>
 
@@ -27,7 +53,7 @@
         <div class="price-value">{{ productPrice }}</div>
       </div>
 
-      <button class="buy-btn">Add to Cart</button>
+      <button class="buy-btn" (click)="addToCart($event)">Add to Cart</button>
     </div>
   </div>
 </div>

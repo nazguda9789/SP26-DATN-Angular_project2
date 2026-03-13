@@ -4,6 +4,7 @@ import { RouterOutlet } from '@angular/router';
 import { Product } from '../product/product';
 import { Footer } from '../footer/footer';
 import { NgForOf } from '@angular/common';
+import { ProductService } from '../../services/product.service';
 @Component({
   selector: 'app-main-page',
   imports: [Navbar, RouterOutlet, Product, Footer, NgForOf],
@@ -11,19 +12,12 @@ import { NgForOf } from '@angular/common';
   styleUrl: './main-page.css',
 })
 export class MainPage {
-   recommendedProducts = [
-    { title: 'Nike Kobe 4 Protro Girl Dad', price: '$143', label: 'Lowest Ask', image: 'path-to-kobe-shoes.jpg' },
-    { title: 'Nike Kobe 2 Prototype', price: '$200', label: 'Lowest Ask', image: 'path-to-kobe-shoes.jpg' },
-    { title: 'Nike Kobe 2 Prototype', price: '$200', label: 'Lowest Ask', image: 'path-to-kobe-shoes.jpg' },
-    { title: 'Nike Kobe 2 Prototype', price: '$200', label: 'Lowest Ask', image: 'path-to-kobe-shoes.jpg' },
-    { title: 'Nike Kobe 2 Prototype', price: '$200', label: 'Lowest Ask', image: 'path-to-kobe-shoes.jpg' }
-  ];
+  recommendedProducts: any[] = [];
+  bestSellers: any[] = [];
 
-  bestSellers = [
-    { title: 'Best Seller Product 1', price: '$150', label: 'Price', image: 'path-to-product-1.jpg' },
-    { title: 'Best Seller Product 2', price: '$180', label: 'Price', image: 'path-to-product-2.jpg' },
-    { title: 'Best Seller Product 3', price: '$220', label: 'Price', image: 'path-to-product-3.jpg' },
-    { title: 'Best Seller Product 4', price: '$190', label: 'Price', image: 'path-to-product-4.jpg' },
-    { title: 'Best Seller Product 5', price: '$210', label: 'Price', image: 'path-to-product-5.jpg' }
-  ];
+  constructor(private productService: ProductService) {
+    const allProducts = this.productService.getAllProducts();
+    this.recommendedProducts = allProducts.slice(0, 5);
+    this.bestSellers = allProducts.slice(5, 10);
+  }
 }

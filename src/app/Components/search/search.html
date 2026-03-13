@@ -1,0 +1,25 @@
+<app-navbar></app-navbar>
+
+<div class="search-container">
+  <div class="search-header">
+    <h1>Search Results</h1>
+    <p class="search-query" *ngIf="searchQuery">Results for: <strong>"{{ searchQuery }}"</strong></p>
+  </div>
+
+  <div class="results-info">
+    <p *ngIf="searchResults.length > 0" class="results-count">There are {{ searchResults.length }} product(s) available</p>
+    <p *ngIf="searchResults.length === 0" class="no-results">No products found for "{{ searchQuery }}"</p>
+  </div>
+
+  <div class="products-grid" *ngIf="searchResults.length > 0">
+    <app-product
+      *ngFor="let product of searchResults"
+      [productTitle]="product.title"
+      [productPrice]="product.price"
+      [productPriceLabel]="product.label"
+      [productImage]="product.image">
+    </app-product>
+  </div>
+</div>
+
+<app-footer></app-footer>
