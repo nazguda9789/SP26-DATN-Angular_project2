@@ -8,6 +8,7 @@
   <div class="product-grid">
     <app-product
     *ngFor="let shoe of recommendedProducts"
+    [productId]="shoe.id"
     [productTitle]="shoe.title"
     [productPrice]="shoe.price"
     [productPriceLabel]="shoe.label"
@@ -24,6 +25,7 @@
   <div class = "product-grid">
     <app-product
     *ngFor="let shoe of bestSellers"
+    [productId]="shoe.id"
     [productTitle]="shoe.title"
     [productPrice]="shoe.price"
     [productPriceLabel]="shoe.label"

@@ -8,12 +8,13 @@
 
   <div class="results-info">
     <p *ngIf="searchResults.length > 0" class="results-count">There are {{ searchResults.length }} product(s) available</p>
-    <p *ngIf="searchResults.length === 0" class="no-results">No products found for "{{ searchQuery }}"</p>
+    <p *ngIf="searchResults.length === 0" class="no-results">No products found for "{{ searchQuery }}" </p>
   </div>
 
   <div class="products-grid" *ngIf="searchResults.length > 0">
     <app-product
       *ngFor="let product of searchResults"
+      [productId]="product.id"
       [productTitle]="product.title"
       [productPrice]="product.price"
       [productPriceLabel]="product.label"

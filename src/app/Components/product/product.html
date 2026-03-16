@@ -1,4 +1,4 @@
-<div class="card-container">
+<div class="card-container" (click)="toggleDetails()">
   <div class="image-wrapper">
     <img *ngIf="productImage" [src]="productImage" alt="Product" style="width: 100%;">
   </div>
@@ -9,9 +9,13 @@
     <div class="product-price-value">{{ productPrice }}</div>
   </div>
 
-  <button class="plus-btn" (click)="addToCart($event)">+</button>
+  <div class="quantity-controls" *ngIf="quantity > 0">
+    <button class="quantity-btn minus-btn" (click)="decreaseQuantity($event)">-</button>
+    <span class="quantity-display">{{ quantity }}</span>
+    <button class="quantity-btn" (click)="increaseQuantity($event)">+</button>
+  </div>
 
-  <div class="card-overlay" (click)="toggleDetails()"></div>
+  <button class="plus-btn" *ngIf="quantity === 0" (click)="addToCart($event)">+</button>
 </div>
 
 <!-- Confirmation Modal -->

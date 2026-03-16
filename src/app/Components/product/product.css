@@ -1,20 +1,33 @@
 .card-container {
   width: 250px;
+  height: 350px; /* Fixed height for uniform cards */
   background: black; /* Theo hình mẫu */
   color: white;
   font-family: Arial, sans-serif;
   border-radius: 8px;
   overflow: hidden;
   padding: 10px;
+  display: flex;
+  flex-direction: column;
 }
 
 .image-wrapper {
   position: relative;
   background: white;
   border-radius: 12px;
-  padding: 20px;
+  padding: 15px;
   display: flex;
   justify-content: center;
+  align-items: center;
+  height: 160px; /* Reduced height to give more space to text */
+  flex-shrink: 0; /* Prevent shrinking */
+}
+
+.image-wrapper img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
 }
 
 .wishlist-btn {
@@ -26,6 +39,11 @@
 
 .card-info {
   margin-top: 15px;
+  flex: 1; /* Take up available space */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 80px; /* Minimum height for consistent spacing */
 }
 
 /* Product Title and Price Styles */
@@ -34,6 +52,10 @@
   font-weight: bold;
   margin: 5px 0;
   display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-height: 1.4em; /* Ensure consistent height */
 }
 
 .product-price-label {
@@ -197,6 +219,48 @@
   transform: scale(0.98);
 }
 
+/* Quantity Controls Styles */
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.quantity-btn {
+  width: 30px;
+  height: 30px;
+  background: #00d4ff;
+  color: black;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.quantity-btn:hover {
+  background: #00b8d4;
+  transform: scale(1.05);
+}
+
+.quantity-btn:active {
+  transform: scale(0.95);
+}
+
+.quantity-display {
+  min-width: 30px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: white;
+}
+
 /* Plus Button Styles */
 .plus-btn {
   width: 100%;
@@ -224,15 +288,18 @@
   transform: scale(0.95);
 }
 
-/* Card Overlay for clicking product details */
-.card-overlay {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  cursor: pointer;
-  display: none;
+/* Make sure buttons don't trigger card click */
+.quantity-btn, .plus-btn {
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Make sure quantity buttons don't trigger card click */
+.quantity-btn {
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
 }
 
 /* Confirmation Modal Styles */

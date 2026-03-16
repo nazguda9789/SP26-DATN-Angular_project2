@@ -252,24 +252,65 @@ body {
   color: #00d4ff;
   font-weight: bold;
   font-size: 0.9rem;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
-.cart-item-quantity {
-  color: #aaaaaa;
-  font-size: 0.85rem;
+.cart-item-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quantity-btn {
+  width: 24px;
+  height: 24px;
+  background: #00d4ff;
+  color: black;
+  border: none;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.quantity-btn:hover {
+  background: #00b8d4;
+  transform: scale(1.05);
+}
+
+.quantity-btn:active {
+  transform: scale(0.95);
+}
+
+.quantity-display {
+  min-width: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: white;
 }
 
 .cart-item-remove {
   background: #ff4757;
   color: white;
   border: none;
-  padding: 4px 10px;
+  padding: 2px 8px;
   border-radius: 4px;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   cursor: pointer;
   transition: all 0.2s ease;
-  white-space: nowrap;
+  align-self: flex-end;
 }
 
 .cart-item-remove:hover {
@@ -279,10 +320,29 @@ body {
 .cart-dropdown-footer {
   padding: 15px;
   border-top: 1px solid #333;
+  display: flex;
+  gap: 10px;
+}
+
+.btn-clear-cart {
+  flex: 1;
+  background: #ff4757;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-clear-cart:hover {
+  background: #ff3f47;
+  transform: scale(1.02);
 }
 
 .btn-checkout {
-  width: 100%;
+  flex: 1;
   background: #00d4ff;
   color: black;
   border: none;

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
 export interface CartItem {
+  id: number;
   title: string;
   price: string;
   quantity: number;
@@ -13,22 +14,23 @@ export interface CartItem {
 export class CartService {
   private cart: CartItem[] = [];
   private cartCount = new BehaviorSubject<number>(0);
-  public cartCount$ = this.cartCount.asObservable();
+  public cartCountReadOnly = this.cartCount.asObservable();
 
   private cartItems = new BehaviorSubject<CartItem[]>([]);
-  public cartItems$ = this.cartItems.asObservable();
+  public cartItemsReadOnly = this.cartItems.asObservable();
 
   constructor() {
     this.loadFromStorage();
   }
 
-  addToCart(productTitle: string, productPrice: string): void {
-    const existing = this.cart.find(item => item.title === productTitle);
+  addToCart(productId: number, productTitle: string, productPrice: string): void {
+    const existing = this.cart.find(item => item.id === productId);
 
     if (existing) {
       existing.quantity++;
     } else {
       this.cart.push({
+        id: productId,
         title: productTitle,
         price: productPrice,
         quantity: 1
@@ -37,9 +39,27 @@ export class CartService {
     this.updateCount();
   }
 
-  removeFromCart(productTitle: string): void {
-    this.cart = this.cart.filter(item => item.title !== productTitle);
+  removeFromCart(productId: number): void {
+    this.cart = this.cart.filter(item => item.id !== productId);
     this.updateCount();
+  }
+
+  increaseQuantity(productId: number): void {
+    const item = this.cart.find(item => item.id === productId);
+    if (item) {
+      item.quantity++;
+      this.updateCount();
+    }
+  }
+
+  decreaseQuantity(productId: number): void {
+    const item = this.cart.find(item => item.id === productId);
+    if (item && item.quantity > 1) {
+      item.quantity--;
+      this.updateCount();
+    } else if (item && item.quantity === 1) {
+      this.removeFromCart(productId);
+    }
   }
 
   private updateCount(): void {

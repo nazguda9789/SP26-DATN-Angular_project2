@@ -1,3 +1,5 @@
+import { email } from "@angular/forms/signals";
+
   export interface User {
     email: string;
     password: string;
@@ -9,5 +11,12 @@
   export const users = [{
     email: 'admin@gmail.com',
     password: 'admin@123',
-    loggedIn: false
-  }];
+    loggedIn: false,
+  },
+    {
+      email: 'user@gmail.com',
+      password: 'user@123',
+      loggedIn: false
+  }
+
+];

@@ -3,7 +3,7 @@ import { RouterLink } from "@angular/router";
 import { CommonModule } from '@angular/common';
 import { Login } from '../login/login';
 import { User, users } from '../../users-interface';
-import { RouterModule, Routes, Router } from '@angular/router';
+import { RouterModule, Routes, Router, ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CartService } from '../../services/cart.service';
 import { Subject } from 'rxjs';
@@ -18,6 +18,7 @@ import { takeUntil } from 'rxjs/operators';
 export class Navbar implements OnInit, OnDestroy {
   users = users;
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private cartService = inject(CartService);
   private destroy$ = new Subject<void>();
 
@@ -41,13 +42,23 @@ export class Navbar implements OnInit, OnDestroy {
     }
     }
 
-    this.cartService.cartCount$
+    // Subscribe to query params to update searchQuery when route changes
+    this.route.queryParams
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(params => {
+        const query = params['q'];
+        if (query) {
+          this.searchQuery = query;
+        }
+      });
+
+    this.cartService.cartCountReadOnly
       .pipe(takeUntil(this.destroy$))
       .subscribe(count => {
         this.cartCount = count;
       });
 
-    this.cartService.cartItems$
+    this.cartService.cartItemsReadOnly
       .pipe(takeUntil(this.destroy$))
       .subscribe(items => {
         this.cartItems = items;
@@ -62,8 +73,23 @@ export class Navbar implements OnInit, OnDestroy {
     this.showCartDropdown = false;
   }
 
-  removeFromCart(productTitle: string) {
-    this.cartService.removeFromCart(productTitle);
+  removeFromCart(productId: number) {
+    this.cartService.removeFromCart(productId);
+  }
+
+  increaseQuantity(productId: number) {
+    this.cartService.increaseQuantity(productId);
+  }
+
+  decreaseQuantity(productId: number) {
+    this.cartService.decreaseQuantity(productId);
+  }
+
+  clearCart() {
+    // Clear all items from cart
+    this.cartItems.forEach(item => {
+      this.cartService.removeFromCart(item.id);
+    });
   }
 
   ngOnDestroy() {
@@ -82,7 +108,7 @@ export class Navbar implements OnInit, OnDestroy {
     localStorage.removeItem('loginState');
     localStorage.removeItem('currentEmail')
 
-    this.router.navigate(['/login']);
+    this.router.navigate(['/home']);
 
     alert('Đã đăng xuất thành công!');
   }
@@ -91,9 +117,10 @@ export class Navbar implements OnInit, OnDestroy {
     if (this.searchQuery.trim()) {
       // Navigate to search results page with query parameter
       this.router.navigate(['/search'], { queryParams: { q: this.searchQuery } });
-      this.searchQuery = '';
+      // Keep the search query in the input field
     } else {
-      alert('Vui lòng nhập từ khóa tìm kiếm!');
+      // Navigate to home if search query is empty
+      this.router.navigate(['/home']);
     }
   }
 

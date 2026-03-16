@@ -20,8 +20,18 @@
     </form>
 
     <div class="cart" (click)="toggleCartDropdown()">
-      <span class="cart-label">🛒 Cart</span>
-      <span class="cart-count" *ngIf="cartCount > 0">{{ cartCount }}</span>
+      <span class="cart-label"
+      *ngIf="LoggedInUser; else cartCountButton">🛒 Cart
+
+      <span class="cart-count"
+      *ngIf="cartCount > 0">{{ cartCount }}
+      </span>
+
+      </span>
+
+      <ng-template #cartCountButton>
+        <span class="cart-label"></span>
+      </ng-template>
 
       <!-- Cart Dropdown -->
       <div class="cart-dropdown" *ngIf="showCartDropdown">
@@ -39,13 +49,20 @@
             <div class="cart-item-info">
               <div class="cart-item-title">{{ item.title }}</div>
               <div class="cart-item-price">{{ item.price }}</div>
-              <div class="cart-item-quantity">Qty: {{ item.quantity }}</div>
             </div>
-            <button class="cart-item-remove" (click)="removeFromCart(item.title); $event.stopPropagation()">Remove</button>
+            <div class="cart-item-controls">
+              <div class="quantity-controls">
+                <button class="quantity-btn minus-btn" (click)="decreaseQuantity(item.id); $event.stopPropagation()">-</button>
+                <span class="quantity-display">{{ item.quantity }}</span>
+                <button class="quantity-btn plus-btn" (click)="increaseQuantity(item.id); $event.stopPropagation()">+</button>
+              </div>
+              <button class="cart-item-remove" (click)="removeFromCart(item.id); $event.stopPropagation()">×</button>
+            </div>
           </div>
         </div>
 
         <div class="cart-dropdown-footer" *ngIf="cartItems.length > 0">
+          <button class="btn-clear-cart" (click)="clearCart(); $event.stopPropagation()">Clear Cart</button>
           <button class="btn-checkout">Checkout</button>
         </div>
       </div>
